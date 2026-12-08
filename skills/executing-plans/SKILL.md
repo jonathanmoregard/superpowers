@@ -297,6 +297,9 @@ made them, each with what it costs if wrong, and every `minor (deferred)`
 line under "Deferred minors". Both lists are exhaustive. Your final
 message is the only place the decisions you took on your human partner's
 behalf — and the findings you chose not to act on — reach them.
+`finishing-up` runs over several turns, so "your final message" is the
+one where it asks your human partner to review or merge: carry the lists
+into that message.
 
 When the final review is clean and its fixes are committed, delete this
 plan's workspace directory — the git history is the record now. Sibling

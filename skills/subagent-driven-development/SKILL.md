@@ -484,14 +484,14 @@ rulings list in Finish.
 ## Finish
 
 When the final whole-branch review is clean and its fixes are merged,
-invoke `finishing-up` (in an install without it,
-superpowers:finishing-a-development-branch). Keep this plan's workspace
-until it hands off: delivery can span turns (CI waits, compaction), and the
-ledger is the only durable record of what you decided.
+invoke `finishing-up`, keeping this plan's workspace until it hands off: the
+ledger is the only durable record of your rulings while delivery spans turns.
 
 The hand-off is the message that asks your human partner to review, merge
-or open the PR, or that reports the PR merged, set to auto-merge or
-preserved; as a subagent, it is your final message to your caller. Put
+or open the PR, or reports it merged, auto-merging or preserved; for a
+subagent, its final message. Without `finishing-up`, the hand-off is
+superpowers:finishing-a-development-branch's options menu, sent before any
+option runs. Put
 every ledger line containing `Ruling:` — preflight rulings, parked
 findings, breaker adjudications, all of them — into that message under
 "Rulings I made", read fresh from the ledger, in the order you made them,
@@ -501,9 +501,9 @@ decisions you took on your human partner's behalf reach them — they read it
 and rework whatever you got wrong. A ruling that dies with the workspace
 was a decision made in secret.
 
-Then delete this plan's workspace (`rm -rf <workspace>`) — the git history
-is the record now. Sibling directories belong to other plans; leave them
-alone.
+After the hand-off (a subagent: just before it), delete this plan's
+workspace (`rm -rf <workspace>`) — the git history is the record now.
+Sibling directories belong to other plans; leave them alone.
 
 ## Common Rationalizations
 

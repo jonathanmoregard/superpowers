@@ -292,14 +292,14 @@ in the rulings list. There is no second fix pass.
 ## Finish
 
 When the final review is clean and its fixes are committed, invoke
-`finishing-up` (in an install without it,
-superpowers:finishing-a-development-branch). Keep this plan's workspace
-until it hands off: delivery can span turns (CI waits, compaction), and the
-ledger is the only durable record of what you decided.
+`finishing-up`, keeping this plan's workspace until it hands off: the ledger
+is the only durable record of your rulings while delivery spans turns.
 
 The hand-off is the message that asks your human partner to review, merge
-or open the PR, or that reports the PR merged, set to auto-merge or
-preserved; as a subagent, it is your final message to your caller. Read the
+or open the PR, or reports it merged, auto-merging or preserved; for a
+subagent, its final message. Without `finishing-up`, the hand-off is
+superpowers:finishing-a-development-branch's options menu, sent before any
+option runs. Read the
 ledger fresh and put every line containing `Ruling:` into that message
 under "Rulings I made", in the order you made them, each with what it costs
 if wrong, and every `minor (deferred)` line under "Deferred minors". Both
@@ -307,8 +307,8 @@ lists are exhaustive. That message is the only place the decisions you took
 on your human partner's behalf — and the findings you chose not to act on —
 reach them.
 
-Then delete this plan's workspace directory — the git history is the record
-now. Sibling directories belong to other plans; leave them alone.
+After the hand-off (a subagent: just before it), delete this plan's
+workspace directory; git history is the record. Leave sibling plans' directories alone.
 
 ## Common Rationalizations
 

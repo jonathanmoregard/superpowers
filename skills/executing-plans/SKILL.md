@@ -297,9 +297,12 @@ made them, each with what it costs if wrong, and every `minor (deferred)`
 line under "Deferred minors". Both lists are exhaustive. Your final
 message is the only place the decisions you took on your human partner's
 behalf — and the findings you chose not to act on — reach them.
-`finishing-up` runs over several turns, so "your final message" is the
-one where it asks your human partner to review or merge: carry the lists
-into that message.
+`finishing-up` can span turns (CI waits, compaction) and can end on a
+path that asks no review at all, so "your final message" here is the reply
+in which you invoke `finishing-up`: write the lists there, before its first
+wait, and into the PR body too when it opens one — once the workspace is
+gone nothing can rebuild them. Running as a subagent, it is your final
+message to your caller.
 
 When the final review is clean and its fixes are committed, delete this
 plan's workspace directory — the git history is the record now. Sibling

@@ -490,9 +490,12 @@ with what it costs if wrong. The list is exhaustive: if the ledger holds a
 ruling, the list holds it. That list is the only place the decisions you
 took on your human partner's behalf reach them — they read it and rework
 whatever you got wrong. A ruling that dies with the workspace was a decision
-made in secret. `finishing-up` runs over several turns, so "your final message" is the
-one where it asks your human partner to review or merge: carry the list
-into that message.
+made in secret. `finishing-up` can span turns (CI waits, compaction) and
+can end on a path that asks no review at all, so "your final message" here
+is the reply in which you invoke `finishing-up`: write the list there,
+before its first wait, and into the PR body too when it opens one — once
+the workspace is gone nothing can rebuild it. Running as a subagent, it is
+your final message to your caller.
 
 When the final whole-branch review is clean and its fixes are merged,
 delete this plan's workspace (`rm -rf <workspace>`) — the git history is

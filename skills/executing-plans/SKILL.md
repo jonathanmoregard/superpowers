@@ -85,8 +85,8 @@ digraph process {
     "More tasks remain?" [shape=diamond];
     "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
     "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
-    "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
+    "Use finishing-up" [shape=box style=filled fillcolor=lightgreen];
+    "Its hand-off carries the lists: delete this plan's workspace" [shape=box];
 
     "Setup: worktree, workspace + ledger, read plan + spec, pre-flight scan" -> "task-start: brief + BASE; read the brief";
     "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
@@ -101,8 +101,8 @@ digraph process {
     "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
     "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
     "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger";
-    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
+    "Re-grade, then: Critical/Important → ONE fix pass, each fix RED→GREEN + green suite; Minor → ledger" -> "Use finishing-up";
+    "Use finishing-up" -> "Its hand-off carries the lists: delete this plan's workspace";
 }
 ```
 
@@ -254,7 +254,7 @@ skip it, and do not replace it with your own read of the diff.
 **Without a subagent tool:** read code-reviewer.md and perform that review
 yourself against the package, as a separate pass after the last task's
 ledger line. Write `Final review: self-review (no subagent tool)` to the
-ledger, and say so in your final message: a self-review by the author is
+ledger, and say so in the hand-off message (Finish): a self-review by the author is
 weaker than a fresh reviewer, and your human partner decides whether that
 is enough before merge.
 
@@ -271,7 +271,7 @@ because the spec was silent has graded the spec, not the effect. Then:
 
 - **Critical and Important** enter the fix pass.
 - **Minor** goes to the ledger as `Final: minor (deferred): <one-liner>`
-  and to your final message under "Deferred minors". Minors never enter
+  and to the hand-off message under "Deferred minors". Minors never enter
   the fix pass, and never become rulings — a ruling is a decision about a
   conflict, not a note that you declined a polish suggestion.
 
@@ -291,18 +291,24 @@ in the rulings list. There is no second fix pass.
 
 ## Finish
 
-Before you delete anything, collect every ledger line containing
-`Ruling:` into your final message under "Rulings I made", in the order you
-made them, each with what it costs if wrong, and every `minor (deferred)`
-line under "Deferred minors". Both lists are exhaustive. Your final
-message is the only place the decisions you took on your human partner's
-behalf — and the findings you chose not to act on — reach them.
+When the final review is clean and its fixes are committed, invoke
+`finishing-up`, keeping this plan's workspace until it hands off: the ledger
+is the only durable record of your rulings while delivery spans turns.
 
-When the final review is clean and its fixes are committed, delete this
-plan's workspace directory — the git history is the record now. Sibling
-directories belong to other plans; leave them alone.
+The hand-off is the message that asks your human partner to review, merge
+or open the PR, or reports it merged, auto-merging or preserved; for a
+subagent, its final message. Without `finishing-up`, the hand-off is
+superpowers:finishing-a-development-branch's options menu, sent before any
+option runs. Read the
+ledger fresh and put every line containing `Ruling:` into that message
+under "Rulings I made", in the order you made them, each with what it costs
+if wrong, and every `minor (deferred)` line under "Deferred minors". Both
+lists are exhaustive. That message is the only place the decisions you took
+on your human partner's behalf — and the findings you chose not to act on —
+reach them.
 
-Use superpowers:finishing-a-development-branch.
+After the hand-off (a subagent: just before it), delete this plan's
+workspace directory; git history is the record. Leave sibling plans' directories alone.
 
 ## Common Rationalizations
 
@@ -361,6 +367,9 @@ Reviewer: One Important finding — progress reporting interval hardcoded. Two M
 [Fix pass: test_progress_interval_configurable RED → extract PROGRESS_INTERVAL → GREEN; suite 12/12; commit]
 [Ledger: Final: fixed hardcoded interval — test_progress_interval_configurable RED→GREEN, suite 12/12]
 
+Invoking finishing-up.
+
+[finishing-up's hand-off asks for review and carries, read from the ledger:]
 Rulings I made:
 - Task 2: install_hook → installHook (brief typo; cost if wrong: one rename)
 
@@ -369,6 +378,4 @@ Deferred minors:
 - recovery.js could split verify/repair into two files
 
 [Delete this plan's workspace — the record now lives in git]
-
-Using superpowers:finishing-a-development-branch.
 ```

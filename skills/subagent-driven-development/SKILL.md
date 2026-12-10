@@ -89,8 +89,8 @@ digraph process {
     "More tasks remain?" [shape=diamond];
     "Dispatch final code reviewer (../requesting-code-review/code-reviewer.md)" [shape=box];
     "Final findings? ONE fix dispatch, one scoped re-review, adjudicate residuals" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
-    "Use superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
+    "Use finishing-up" [shape=box style=filled fillcolor=lightgreen];
+    "Its hand-off carries the lists: delete this plan's workspace" [shape=box];
 
     "Setup: worktree, ledger check, read plan, pre-flight review" -> "Dispatch implementer subagent (./implementer-prompt.md)";
     "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer asks questions?";
@@ -118,8 +118,8 @@ digraph process {
     "More tasks remain?" -> "Dispatch implementer subagent (./implementer-prompt.md)" [label="yes"];
     "More tasks remain?" -> "Dispatch final code reviewer (../requesting-code-review/code-reviewer.md)" [label="no"];
     "Dispatch final code reviewer (../requesting-code-review/code-reviewer.md)" -> "Final findings? ONE fix dispatch, one scoped re-review, adjudicate residuals";
-    "Final findings? ONE fix dispatch, one scoped re-review, adjudicate residuals" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use superpowers:finishing-a-development-branch";
+    "Final findings? ONE fix dispatch, one scoped re-review, adjudicate residuals" -> "Use finishing-up";
+    "Use finishing-up" -> "Its hand-off carries the lists: delete this plan's workspace";
 }
 ```
 
@@ -478,26 +478,32 @@ Then run exactly one scoped re-review of the fix wave
 Adjudicate any residual findings as in the task loop's breaker: park with
 rulings, or rule on the load-bearing ones and ledger what you decided. Only
 the four classes above stop you here. There is no second fix wave —
-residual load-bearing findings surface to your human partner when
-finishing-a-development-branch presents the options.
+residual load-bearing findings reach your human partner through the
+rulings list in Finish.
 
 ## Finish
 
-Before you delete anything, collect every ledger line containing `Ruling:` —
-preflight rulings, parked findings, breaker adjudications, all of them — into
-your final message under "Rulings I made", in the order you made them, each
-with what it costs if wrong. The list is exhaustive: if the ledger holds a
-ruling, the list holds it. That list is the only place the decisions you
-took on your human partner's behalf reach them — they read it and rework
-whatever you got wrong. A ruling that dies with the workspace was a decision
-made in secret.
-
 When the final whole-branch review is clean and its fixes are merged,
-delete this plan's workspace (`rm -rf <workspace>`) — the git history is
-the record now. Sibling directories belong to other plans; leave them
-alone.
+invoke `finishing-up`, keeping this plan's workspace until it hands off: the
+ledger is the only durable record of your rulings while delivery spans turns.
 
-Use superpowers:finishing-a-development-branch.
+The hand-off is the message that asks your human partner to review, merge
+or open the PR, or reports it merged, auto-merging or preserved; for a
+subagent, its final message. Without `finishing-up`, the hand-off is
+superpowers:finishing-a-development-branch's options menu, sent before any
+option runs. Put
+every ledger line containing `Ruling:` — preflight rulings, parked
+findings, breaker adjudications, all of them — into that message under
+"Rulings I made", read fresh from the ledger, in the order you made them,
+each with what it costs if wrong. The list is exhaustive: if the ledger
+holds a ruling, the list holds it. That list is the only place the
+decisions you took on your human partner's behalf reach them — they read it
+and rework whatever you got wrong. A ruling that dies with the workspace
+was a decision made in secret.
+
+After the hand-off (a subagent: just before it), delete this plan's
+workspace (`rm -rf <workspace>`) — the git history is the record now.
+Sibling directories belong to other plans; leave them alone.
 
 ## Common Rationalizations
 
@@ -575,7 +581,8 @@ Re-reviewer: Missing progress reporting — ADDRESSED (src/recovery.js:41).
 [Run review-package PLAN_FILE MERGE_BASE HEAD; dispatch final code-reviewer, most capable model]
 Final reviewer: All requirements met. Deferred minors triaged: none block merge.
 
-[Delete this plan's workspace — the record now lives in git]
+Plan complete; invoking finishing-up.
 
-Done! Using superpowers:finishing-a-development-branch.
+[finishing-up's hand-off asks for review, with "Rulings I made" read from the ledger]
+[Delete this plan's workspace — the record now lives in git]
 ```
